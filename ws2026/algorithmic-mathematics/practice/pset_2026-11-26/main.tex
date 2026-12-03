@@ -1,0 +1,130 @@
+\documentclass{report}
+\usepackage{cmt}
+\DeclareMathOperator{\rd}{\operatorname{rd}}
+\renewcommand{\eps}{\operatorname{eps}}
+
+\title{\huge{Algorithmische Mathematik I \\ Übungszettel 7}}
+\author{\huge{Amy, Rojan}}
+\date{2026-12-02}
+
+\begin{document}
+
+\maketitle
+
+\nt{
+  Den Übungszettel gibt es
+  \href{run:./pset_2026-11-26.pdf}{hier}.
+}
+
+\qs{}{
+  Wenn $\eps$ die Maschinengenauigkeit eines Maschinenzahlbereichs ist, wie viele signifikante Dezimalstellen hat eine von $0$ verschiedene Zahl in diesem Maschinenzahlbereich dann mindestens?
+}
+
+\sol 
+Wir benutzen Definition 4.10:
+\dfn{Signifikante Stellen} {
+  Sei $F$ ein Maschinenzahlbereich und $s \in \bbN$. Eine Maschinenzahl $f \in F$ hat (mindestens) $s$ \textbf{signifikante Stellen} in der $b$-adischen Gleitkommadarstellung, falls $f \ne 0$ und für jede Rundung $\rd$ und jede Zahl $x \in \bbR$ mit $\operatorname{rd}(x) = f$ gilt:
+  \[
+    \vert x - f \vert \le \frac12 \cdot b^{\lfloor\log_b\vert f \vert \rfloor + 1-s}
+  \]
+}
+
+\thm{}{
+  Für alle Maschinenzahlbereiche $F = F(b, m, E_{\min}, E_{\max} )$ mit $m > 1$ gilt
+  \[
+    \eps(F) = \frac1{1+2b^{m-1}}
+  \]
+} 
+
+\begin{myproof}
+  Siehe Übungszettel 6, 3.1 ($\eps(f) \notin F$)
+\end{myproof}
+
+Setze \(\eps := \eps(F)\). Nach Definition der Maschinengenauigkeit gilt für jede Rundung \(\rd\) und jedes \(x\) aus dem Rundungsbereich:
+\[
+  |x-\rd(x)| \le \eps |x|.
+\]
+Sei nun \(f\in F\setminus\{0\}\) und \(x\in\bbR\) mit \(\rd(x)=f\). Dann gilt
+\[
+  |f| = |x-(x-f)|
+  \ge |x|-|x-f|
+  \ge (1-\eps)|x|.
+\]
+Damit erhalten wir
+\[
+  |x-f|
+  \le \eps|x|
+  \le \frac{\eps}{1-\eps}|f|.
+\]
+Sei \(k:=\lfloor\log_b|f|\rfloor\). Wegen
+\[
+  |f|<b^{k+1}
+\]
+folgt
+\[
+  |x-f|
+  < \frac{\eps}{1-\eps}b^{k+1}.
+\]
+Nach dem Satz über die Maschinengenauigkeit gilt
+\[
+  \eps=\frac{1}{1+2b^{m-1}},
+\]
+also
+\[
+  \frac{\eps}{1-\eps}
+  =\frac{1}{2b^{m-1}}.
+\]
+Somit erhalten wir
+\[
+  |x-f|
+  < \frac12 b^{k+1-(m-1)}
+  = \frac12 b^{\lfloor\log_b|f|\rfloor+1-(m-1)}.
+\]
+Nach Definition 4.10 hat \(f\) daher mindestens \(m-1\) signifikante Stellen in der \(b\)-adischen Gleitkommadarstellung.
+
+Insbesondere gilt für \(b=10\), dass jede von \(0\) verschiedene Maschinenzahl mindestens \(m-1\) signifikante Dezimalstellen besitzt.
+
+\qs{} {
+  Eine Lösung der quadratischen Gleichung $ax^2 + bx + c = 0$ mit $a, b, c \in \bbR, a \neq 0 $ und $b^2-4ac \ge 0 $ ist
+  \[
+    x_1 = \frac{-b + \sqrt{b^2-4ac}}{2a}
+  \]
+  Ist $b > 0$ und $b^2$ deutlich größer als $\vert 4ac \vert$, so kommt es zur Auslöschung bei der Berechnung von $x_1$. Geben Sie eine numerisch stabilere Formel zur Berechnung von $x_1$ an.
+}
+
+\sol
+\[
+  x_1 = \begin{cases}
+    \dfrac{-2c}{b+\sqrt{b^2-4ac}}, &\text{ if } b \ge 0, c \ne 0 \\
+    \dfrac{-b+\sqrt{b^2-4ac}}{2a} &\text{ if } b < 0
+  \end{cases}
+\]
+
+\qs{} {
+Schreiben Sie die folgenden Ausdrücke so um, dass für die angegebenen Argumente Auslöschung vermieden wird:
+\begin{enumerate}[label=(\alph*)]
+  \item $\frac1x - \frac1{x+1} \text{ für } x \gg 1$
+  \item $\sqrt[3]{1+x} -1\text{ für } x \approx 0$
+  \item $\frac{1-\cos x}{\sin x} \text{ für } x \approx 0$
+  \item $\frac1{x-\sqrt{x^2-1}} \text{ für } x \gg 1$
+\end{enumerate}
+}
+\sol
+\begin{enumerate}[label=(\alph*)]
+  \item \[\frac1x-\frac1{x+1} = \left(\frac{x+1}{x+1} \cdot \frac1x\right) - \left(\frac xx \cdot \frac1{x+1}\right) = \frac1{x(x+1)}\]
+  \item \[\sqrt[3]{1+x}-1=(\sqrt[3]{1+x}-1)\cdot\frac{\sqrt[3]{1+x}^2 + \sqrt[3]{1+x}+1}{\sqrt[3]{1+x}^2 + \sqrt[3]{1+x}+1}=\frac x {\sqrt[3]{1+x}^2 + \sqrt[3]{1+x}+1}\]
+  \item \[
+      \frac{1-\cos x}{\sin x} = \frac{1-\cos x}{\sin x} \cdot \frac{1+\cos x}{1 + \cos x} = \frac{1-\cos^2 x}{\sin x(1+\cos x)} = \frac{\sin x}{1+\cos x}
+    \]
+  \item \[
+      \frac1{x-\sqrt{x^2-1}} = \frac1{x-\sqrt{x^2-1}} \cdot \frac{x + \sqrt{x^2-1}}{x + \sqrt{x^2-1}} = x + \sqrt{x^2-1}
+  \]
+
+\end{enumerate}
+
+\qs{} {
+Wir betrachten wieder den Ein-Byte-Rechner mit Gleitkomma-Arithmetik aus Aufgabe 4 von Zettel 6. Bei der Zahlendarstellung werden also wieder ein Bit für das Vorzeichen, vier Bits für die Mantisse und drei Bits für den Exponenten (mit denen die Exponenten $-2, -1, 0, 1, 2$ und $3$ kodiert werden können) verwendet. Die führende Eins in der Mantisse wird nicht abgespeichert. Schreiben Sie ein Programm, das alle Zahlen, die in dieser Gleitkomma-Arithmetik darstellbar sind, aufsteigend sortiert als Dezimalzahlen ausgibt.
+}
+
+\codefile{float.cpp}{C++}
+\end{document}
